@@ -348,11 +348,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_LocalPosition.x
@@ -501,12 +501,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 087ed8660cbef3148859f96515d26e34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  showBar: 1
+  hideBar: 0
   m_navButtons:
   - {fileID: 445874807}
   - {fileID: 2125768897}
   - {fileID: 410760491}
   - {fileID: 1363457890}
   - {fileID: 1184540015}
+  m_animationDuration: 0.2
+  m_easeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &234172896
 GameObject:
   m_ObjectHideFlags: 0
@@ -517,7 +544,6 @@ GameObject:
   m_Component:
   - component: {fileID: 234172897}
   - component: {fileID: 234172898}
-  - component: {fileID: 234172899}
   m_Layer: 5
   m_Name: GRP_NavButtons
   m_TagString: Untagged
@@ -570,24 +596,11 @@ MonoBehaviour:
   m_Spacing: 0
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
-  m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!114 &234172899
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 234172896}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 087ed8660cbef3148859f96515d26e34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_navButtons: []
 --- !u!1001 &276764347
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -630,11 +643,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1009,11 +1022,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1428,11 +1441,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1591,11 +1604,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_LocalPosition.x

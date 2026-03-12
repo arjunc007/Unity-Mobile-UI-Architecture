@@ -1,21 +1,98 @@
 using System;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class BottomBarView: MonoBehaviour
 {
+    [SerializeField]
+    private bool showBar = true;
+    [SerializeField]
+    private bool hideBar = false;
     public event Action<string> ContentActivated;
     public event Action Closed;
 
     [SerializeField]
     private NavButton[] m_navButtons;
 
-    void Start()
+    [Header("Animation Settings")]
+    [SerializeField] private float m_animationDuration = 0.3f;
+    [SerializeField] private AnimationCurve m_easeCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
+
+    private RectTransform m_rectTransform;
+    private Coroutine m_animationCoroutine;
+    private float m_hiddenPosY;
+
+    private void Update()
+    {
+        if(showBar)
+        {
+            hideBar = false;
+            ShowBar();
+        }
+        else if(hideBar)
+        {
+            showBar = false;
+            HideBar();
+        }
+    }
+
+    private void Awake()
+    {
+        m_rectTransform = GetComponent<RectTransform>();
+
+        m_hiddenPosY = -m_rectTransform.rect.height;
+    }
+    private void Start()
     {
         foreach (var button in m_navButtons)
         {
             button.OnNavButtonClicked += HandleButtonToggled;
         }
+
+        m_rectTransform.anchoredPosition = new Vector2(m_rectTransform.anchoredPosition.x, 0f);
+    }
+
+    public void ShowBar()
+    {
+        if (m_animationCoroutine != null)
+        {
+            StopCoroutine(m_animationCoroutine);
+        }
+
+        m_animationCoroutine = StartCoroutine(AnimateBarY(0f));
+    }
+
+    public void HideBar()
+    {
+        if (m_animationCoroutine != null)
+        {
+            StopCoroutine(m_animationCoroutine);
+        }
+
+        ForceCloseAllButtons();
+
+        m_animationCoroutine = StartCoroutine(AnimateBarY(m_hiddenPosY));
+    }
+
+    private IEnumerator AnimateBarY(float targetY)
+    {
+        float startY = m_rectTransform.anchoredPosition.y;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < m_animationDuration)
+        {
+            elapsedTime += Time.deltaTime;
+
+            float easeValue = m_easeCurve.Evaluate(elapsedTime / m_animationDuration);
+            float newY = Mathf.Lerp(startY, targetY, easeValue);
+            m_rectTransform.anchoredPosition = new Vector2(m_rectTransform.anchoredPosition.x, newY);
+
+            yield return null;
+        }
+
+        m_rectTransform.anchoredPosition = new Vector2(m_rectTransform.anchoredPosition.x, targetY);
+        m_animationCoroutine = null;
     }
 
     private void HandleButtonToggled(NavButton clickedButton)
@@ -40,10 +117,10 @@ public class BottomBarView: MonoBehaviour
                     isAnyContentActive = true;
                     ContentActivated?.Invoke(button.ContentID);
                 }
-                else
-                {
-                    button.SetToggleState(false);
-                }
+            }
+            else
+            {
+                button.SetToggleState(false);
             }
         }
 
@@ -51,6 +128,15 @@ public class BottomBarView: MonoBehaviour
         {
             Closed?.Invoke();
         }
+    }
+
+    private void ForceCloseAllButtons()
+    {
+        foreach(var button in m_navButtons)
+        {
+            button.SetToggleState(false);
+        }
+        Closed?.Invoke();
     }
 
     private void OnDestroy()
