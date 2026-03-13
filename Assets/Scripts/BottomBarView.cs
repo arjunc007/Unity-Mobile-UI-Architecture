@@ -5,10 +5,11 @@ using UnityEngine;
 
 public class BottomBarView: MonoBehaviour
 {
+    //Debug fields to show/hide the bottom bar using DOTween
     [SerializeField]
     private bool showBar = true;
-    [SerializeField]
-    private bool hideBar = false;
+    private bool showingBar = true;
+
     public event Action<string> ContentActivated;
     public event Action Closed;
 
@@ -25,15 +26,14 @@ public class BottomBarView: MonoBehaviour
 
     private void Update()
     {
-        if(showBar)
+        if(showBar != showingBar)
         {
-            hideBar = false;
-            ShowBar();
-        }
-        else if(hideBar)
-        {
-            showBar = false;
-            HideBar();
+            if(showBar)
+                ShowBar();
+            else
+                HideBar();
+
+            showingBar = showBar;
         }
     }
 
