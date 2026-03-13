@@ -7,7 +7,7 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class NavButton : MonoBehaviour, IPointerClickHandler
+public class NavButtonView : MonoBehaviour, IPointerClickHandler
 {
     [Header("Button Configuration")]
     [SerializeField] private NavButtonData m_buttonData;
@@ -33,7 +33,7 @@ public class NavButton : MonoBehaviour, IPointerClickHandler
     public string ContentID => m_buttonData.ContentID;
     public bool IsLocked => m_isLocked;
     public bool IsToggledOn { get; private set; }
-    public event Action<NavButton> OnNavButtonClicked;
+    public event Action<NavButtonView> OnNavButtonClicked;
 
     private Coroutine m_toggleCoroutine;
 

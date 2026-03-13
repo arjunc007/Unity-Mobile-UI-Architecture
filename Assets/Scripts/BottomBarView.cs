@@ -13,7 +13,7 @@ public class BottomBarView: MonoBehaviour
     public event Action Closed;
 
     [SerializeField]
-    private NavButton[] m_navButtons;
+    private NavButtonView[] m_navButtons;
 
     [Header("Animation Settings")]
     [SerializeField] private float m_animationDuration = 0.3f;
@@ -95,7 +95,7 @@ public class BottomBarView: MonoBehaviour
         m_animationCoroutine = null;
     }
 
-    private void HandleButtonToggled(NavButton clickedButton)
+    private void HandleButtonToggled(NavButtonView clickedButton)
     {
         if (clickedButton.IsLocked)
         {

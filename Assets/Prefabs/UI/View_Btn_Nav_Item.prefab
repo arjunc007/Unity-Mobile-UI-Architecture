@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 627270442939313954}
   - component: {fileID: 5680553546383393081}
   m_Layer: 5
-  m_Name: Btn_Nav_Item
+  m_Name: View_Btn_Nav_Item
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
