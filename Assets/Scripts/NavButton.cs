@@ -3,31 +3,34 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class NavButton : MonoBehaviour, IPointerClickHandler
 {
     [Header("Button Configuration")]
-    [SerializeField] private string m_contentID;
+    [SerializeField] private NavButtonData m_buttonData;
+    [SerializeField] private GlobalUIConfig m_globalConfig;
     [SerializeField] private bool m_isLocked;
-    [SerializeField] private float m_animationDuration = 0.25f;
-    [SerializeField] private AnimationCurve m_easeCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
     [Header("UI References")]
     [SerializeField] private RectTransform m_containerRect;
     [SerializeField] private Image m_highlightBG;
+    [SerializeField] private Image m_iconImage;
     [SerializeField] private TextMeshProUGUI m_labelText;
 
     [Header("Animation Target Values")]
+    [SerializeField] private NavAnimationProfile m_animProfile;
     [SerializeField] private LayoutElement m_layoutElement;
-    [SerializeField] private float m_targetFlexibleWidth = 2.5f;
     [SerializeField] private float m_startFlexibleWidth = 1f;
-    [SerializeField] private float m_targetBGExtension = 25f;
-    [SerializeField] private float m_targetY = 50.0f;
-    [SerializeField] private float m_targetScale = 1.2f;
 
-    public string ContentID => m_contentID;
+    [Header("Animator Hooks")]
+    public UnityEvent OnToggleOnStart;
+    public UnityEvent OnToggleOffStart;
+    public UnityEvent OnAnimationComplete;
+
+    public string ContentID => m_buttonData.ContentID;
     public bool IsLocked => m_isLocked;
     public bool IsToggledOn { get; private set; }
     public event Action<NavButton> OnNavButtonClicked;
@@ -37,6 +40,10 @@ public class NavButton : MonoBehaviour, IPointerClickHandler
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        gameObject.name = $"Btn_Nav_{m_buttonData.ContentID}";
+
+        m_iconImage.sprite = m_isLocked ? m_globalConfig.PadlockIcon : m_buttonData.ContentIcon != null ? m_buttonData.ContentIcon : m_globalConfig.DefaultIcon;
+
         if(m_highlightBG != null)
         {
             m_highlightBG.canvasRenderer.SetAlpha(0f);
@@ -44,6 +51,7 @@ public class NavButton : MonoBehaviour, IPointerClickHandler
 
         if(m_labelText != null)
         {
+            m_labelText.text = m_buttonData.LabelID;
             m_labelText.canvasRenderer.SetAlpha(0f);
         }
     }
@@ -70,32 +78,38 @@ public class NavButton : MonoBehaviour, IPointerClickHandler
     public void PlayLockedAnimation()
     {
         m_containerRect.DOShakeRotation(0.3f, 15f);
-        Debug.Log($"[{m_contentID}] is LOCKED - Playing shake animation");
     }
 
     private IEnumerator AnimateButton(bool turnOn)
     {
+        if(turnOn)
+        {
+            OnToggleOnStart?.Invoke();
+        }
+        else
+        {
+            OnToggleOffStart?.Invoke();
+        }
+
         //Start values
         float startY = m_containerRect.anchoredPosition.y;
-        float startScale = m_containerRect.localScale.x;
         float startAlpha = m_highlightBG.canvasRenderer.GetAlpha();
         float startFlexWidth = m_layoutElement.flexibleWidth;
         float startBgTop = m_highlightBG.rectTransform.offsetMax.y;
 
         //Target values
-        float targetY = turnOn ? m_targetY : 0f;
-        float targetScale = turnOn ? m_targetScale : 1f;
+        float targetY = turnOn ? m_animProfile.TargetPosY : 0f;
         float targetAlpha = turnOn ? 1f : 0f;
-        float targetFlexWidth = turnOn ? m_targetFlexibleWidth : m_startFlexibleWidth;
-        float targetBgTop = turnOn ? m_targetBGExtension : 0f;
+        float targetFlexWidth = turnOn ? m_animProfile.TargetFlexibleWidth : m_startFlexibleWidth;
+        float targetBgTop = turnOn ? m_animProfile.TargetBGExtension : 0f;
 
         float elapsedTime = 0f;
 
-        while (elapsedTime < m_animationDuration)
+        while (elapsedTime < m_animProfile.Duration)
         {
             elapsedTime += Time.deltaTime;
-            float t = elapsedTime / m_animationDuration;
-            float ease = m_easeCurve.Evaluate(t);
+            float t = elapsedTime / m_animProfile.Duration;
+            float ease = m_animProfile.EaseCurve.Evaluate(t);
 
             m_layoutElement.flexibleWidth = Mathf.LerpUnclamped(startFlexWidth, targetFlexWidth, ease);
 
@@ -109,17 +123,15 @@ public class NavButton : MonoBehaviour, IPointerClickHandler
             float newY = Mathf.LerpUnclamped(startY, targetY, ease);
             m_containerRect.anchoredPosition = new Vector2(0, newY);
 
-            float newScale = Mathf.Lerp(startScale, targetScale, ease);
-            //m_highlightBG.rectTransform.localScale = new Vector3(newScale, newScale, 1f);
-
             yield return null;
         }
 
         m_layoutElement.flexibleWidth = targetFlexWidth;
         m_containerRect.anchoredPosition = new Vector2(0, targetY);
-        m_highlightBG.rectTransform.localScale = new Vector3(targetScale, targetScale, 1f);
         m_highlightBG.canvasRenderer.SetAlpha(targetAlpha);
         m_labelText.canvasRenderer.SetAlpha(targetAlpha);
         m_highlightBG.rectTransform.offsetMax = new Vector2(m_highlightBG.rectTransform.offsetMax.x, targetBgTop);
+
+        OnAnimationComplete?.Invoke();
     }
 }

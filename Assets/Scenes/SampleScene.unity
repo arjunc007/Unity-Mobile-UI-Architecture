@@ -315,9 +315,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 234172897}
     m_Modifications:
     - target: {fileID: 627270442939313954, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
+      propertyPath: m_isLocked
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 627270442939313954, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_contentID
       value: Collections
       objectReference: {fileID: 0}
+    - target: {fileID: 627270442939313954, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
+      propertyPath: m_buttonData
+      value: 
+      objectReference: {fileID: 11400000, guid: 494925ed3ee958443a73ccc30346aff2, type: 2}
     - target: {fileID: 2267030303878003112, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_Name
       value: BTN_Nav_Collections
@@ -563,11 +571,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 445874806}
   - {fileID: 162660324}
+  - {fileID: 445874806}
   - {fileID: 276764348}
-  - {fileID: 1363457889}
   - {fileID: 1184540014}
+  - {fileID: 1363457889}
   m_Father: {fileID: 227276234}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -613,6 +621,10 @@ PrefabInstance:
       propertyPath: m_contentID
       value: Home
       objectReference: {fileID: 0}
+    - target: {fileID: 627270442939313954, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
+      propertyPath: m_buttonData
+      value: 
+      objectReference: {fileID: 11400000, guid: 31143c5817f54c8498a9026395250dc2, type: 2}
     - target: {fileID: 2267030303878003112, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_Name
       value: BTN_Nav_Home
@@ -986,12 +998,16 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 627270442939313954, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_isLocked
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 627270442939313954, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_contentID
       value: Shop
       objectReference: {fileID: 0}
+    - target: {fileID: 627270442939313954, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
+      propertyPath: m_buttonData
+      value: 
+      objectReference: {fileID: 11400000, guid: d90c07602cc32c14da58ce0c0ef68204, type: 2}
     - target: {fileID: 2267030303878003112, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_Name
       value: BTN_Nav_Shop
@@ -1411,9 +1427,13 @@ PrefabInstance:
       propertyPath: m_contentID
       value: Events
       objectReference: {fileID: 0}
+    - target: {fileID: 627270442939313954, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
+      propertyPath: m_buttonData
+      value: 
+      objectReference: {fileID: 11400000, guid: 5e2d8cf8ff50cdb4ab3742015bc4e8df, type: 2}
     - target: {fileID: 2267030303878003112, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_Name
-      value: BTN_Nav_Events
+      value: BTN_Nav_Map
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_Pivot.x
@@ -1574,6 +1594,10 @@ PrefabInstance:
       propertyPath: m_contentID
       value: Social
       objectReference: {fileID: 0}
+    - target: {fileID: 627270442939313954, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
+      propertyPath: m_buttonData
+      value: 
+      objectReference: {fileID: 11400000, guid: 8d4dc356c4292404e8d55959ffdf7b8e, type: 2}
     - target: {fileID: 2267030303878003112, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_Name
       value: BTN_Nav_Social
@@ -2273,6 +2297,10 @@ PrefabInstance:
     - target: {fileID: 2267030303878003112, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_Name
       value: BTN_Settings
+      objectReference: {fileID: 0}
+    - target: {fileID: 2267030303878003112, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8159283509353104764, guid: a62f389a336b73e43ab158011c9c1c35, type: 3}
       propertyPath: m_Pivot.x
