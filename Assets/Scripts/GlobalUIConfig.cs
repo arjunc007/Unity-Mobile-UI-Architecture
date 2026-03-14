@@ -7,7 +7,10 @@ public class GlobalUIConfig : ScriptableObject
     public Sprite PadlockIcon;
     public Sprite DefaultIcon;
 
-    [Header("Universal Colors")]
+    [Header("Text Colors")]
     public Color CurrencyTextColor;
     public Color NavButtonLabelColor;
+
+    [Header("Style Colors")]
+    public Color ToggleBGColor;
 }
