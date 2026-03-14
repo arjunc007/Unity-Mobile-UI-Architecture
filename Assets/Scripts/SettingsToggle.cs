@@ -5,11 +5,9 @@ using UnityEngine.UI;
 
 public class SettingsToggle : MonoBehaviour, IPointerClickHandler
 {
-    [Header("Configuration")]
-    [SerializeField] private string m_prefsKey;
-    [SerializeField] private bool m_defaultState = true;
-
     [Header("UI References")]
+    [SerializeField] private Image m_iconImage;
+    [SerializeField] private LocalisedText m_localisedText;
     [SerializeField] private RectTransform m_handleRect;
     [SerializeField] private Image m_backgroundImage;
 
@@ -19,18 +17,31 @@ public class SettingsToggle : MonoBehaviour, IPointerClickHandler
     [SerializeField] private Color m_onColor = Color.green;
     [SerializeField] private Color m_offColor = Color.gray;
 
+    private SettingsRowData m_data;
     private bool m_isOn;
 
-    public void Init()
+    public void Initialise(SettingsRowData data)
     {
-        m_isOn = PlayerPrefs.GetInt(m_prefsKey, m_defaultState ? 1 : 0) == 1;
+        m_data = data;
+
+        if(m_iconImage != null)
+        {
+            m_iconImage.sprite = m_data.Icon;
+        }
+
+        if (m_localisedText != null)
+        {
+            m_localisedText.UpdateTextKey(m_data.LocalizationKey);
+        }
+
+        m_isOn = PlayerPrefs.GetInt(data.PlayerPrefsKey, data.DefaultToggleState ? 1 : 0) == 1;
         SetVisuals(m_isOn);
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
         m_isOn = !m_isOn;
-        PlayerPrefs.SetInt(m_prefsKey, m_isOn ? 1 : 0);
+        PlayerPrefs.SetInt(m_data.PlayerPrefsKey, m_isOn ? 1 : 0);
         PlayerPrefs.Save();
 
         // Broadcast event so the Audio Manager knows to mute/unmute

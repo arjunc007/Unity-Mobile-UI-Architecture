@@ -1,9 +1,8 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewNavAnimProfile", menuName = "UI/Nav Animation Profile")]
-public class NavAnimationProfile : ScriptableObject
+[CreateAssetMenu(fileName = "NewNavAnimProfile", menuName = "UI/Profile/Nav Animation")]
+public class NavAnimationProfile : AnimationProfile
 {
-    public float Duration = 0.15f;
     public AnimationCurve EaseCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
     public float TargetFlexibleWidth = 1.5f;
     public float TargetPosY = 50.0f;

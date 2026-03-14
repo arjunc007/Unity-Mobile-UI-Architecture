@@ -39,6 +39,16 @@ public class LocalisedText : MonoBehaviour
         m_textComponent.text = translatedText;
     }
 
+    public void UpdateTextKey(string key)
+    {
+        m_localisationKey = key;
+
+        //Temporarily set fallback key same as loc key for display
+        m_fallbackText = key;
+
+        UpdateText();
+    }
+
     public void UpdateTextWithFormat(params object[] args)
     {
         // string formatString = LocalizationManager.GetTranslation(m_localisationKey);

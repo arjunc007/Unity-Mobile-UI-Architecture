@@ -8,6 +8,9 @@ public class PopupBase : MonoBehaviour
 {
     public event Action<PopupBase> OnClosed;
 
+    [Header("Data Profile")]
+    [SerializeField] protected PopupAnimProfile m_animProfile;
+
     [Header("Modular Background Overlays")]
     [SerializeField] protected Button m_modalBlocker;
     [SerializeField] protected RawImage m_blurRawImage;
@@ -16,12 +19,6 @@ public class PopupBase : MonoBehaviour
     [Header("Popup Container")]
     [SerializeField] protected RectTransform m_container;
     [SerializeField] protected Button m_closeButton;
-
-    [Header("Animation Settings")]
-    [SerializeField] private float m_animDuration = 0.25f;
-    [SerializeField] private AnimationCurve m_openCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
-
-    [SerializeField][Range(0f, 1f)] private float m_maxTintAlpha = 0.6f; // Allows designers to tweak darkness
 
     protected CanvasGroup m_canvasGroup;
     private Coroutine m_currentAnimCoroutine;
@@ -76,33 +73,33 @@ public class PopupBase : MonoBehaviour
 
         SetOverlayAlpha(0f, 0f);
 
-        while (elapsed < m_animDuration)
+        while (elapsed < m_animProfile.Duration)
         {
             elapsed += Time.deltaTime;
-            float t = elapsed / m_animDuration;
+            float t = elapsed / m_animProfile.Duration;
 
-            float curveT = m_openCurve.Evaluate(t);
+            float curveT = m_animProfile.OpenCurve.Evaluate(t);
             m_container.localScale = Vector3.LerpUnclamped(Vector3.one * 0.7f, Vector3.one, curveT);
 
-            SetOverlayAlpha(t, Mathf.Lerp(0f, m_maxTintAlpha, t));
+            SetOverlayAlpha(t, Mathf.Lerp(0f, m_animProfile.MaxTintAlpha, t));
 
             yield return null;
         }
 
         m_container.localScale = Vector3.one;
-        SetOverlayAlpha(1f, m_maxTintAlpha);
+        SetOverlayAlpha(1f, m_animProfile.MaxTintAlpha);
     }
 
     private IEnumerator AnimateOut()
     {
         float elapsed = 0f;
         Vector3 startScale = m_container.localScale;
-        float startTintAlpha = m_darkTintImage != null ? m_darkTintImage.color.a : m_maxTintAlpha;
+        float startTintAlpha = m_darkTintImage != null ? m_darkTintImage.color.a : m_animProfile.MaxTintAlpha;
 
-        while (elapsed < m_animDuration)
+        while (elapsed < m_animProfile.Duration)
         {
             elapsed += Time.deltaTime;
-            float t = elapsed / m_animDuration;
+            float t = elapsed / m_animProfile.Duration;
 
             m_container.localScale = Vector3.LerpUnclamped(startScale, Vector3.one * 0.7f, t);
 
