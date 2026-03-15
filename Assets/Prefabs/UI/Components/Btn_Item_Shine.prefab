@@ -162,7 +162,7 @@ GameObject:
   - component: {fileID: 6868766639400976887}
   - component: {fileID: 6233198065633109960}
   m_Layer: 5
-  m_Name: View_Btn_Item_Shine
+  m_Name: Btn_Item_Shine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -44,7 +44,7 @@ public class SettingsToggle : MonoBehaviour, IPointerClickHandler
         PlayerPrefs.SetInt(m_data.PlayerPrefsKey, m_isOn ? 1 : 0);
         PlayerPrefs.Save();
 
-        // Broadcast event so the Audio Manager knows to mute/unmute
+        // Broadcast event for other systems 
         // eg. GameEvents.OnSettingChanged?.Invoke(m_prefsKey, m_isOn);
 
         StopAllCoroutines();

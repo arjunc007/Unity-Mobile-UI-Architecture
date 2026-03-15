@@ -31,7 +31,6 @@ public class PopupBase : MonoBehaviour
         if (m_closeButton != null) m_closeButton.onClick.AddListener(Close);
     }
 
-    // New Initialization method called by the Manager BEFORE Start()
     public virtual void Initialize(RenderTexture blurTexture)
     {
         if (m_blurRawImage != null && blurTexture != null)

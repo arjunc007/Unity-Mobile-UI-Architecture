@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1546564219411017418}
   - component: {fileID: 8479274218329753035}
   m_Layer: 5
-  m_Name: View_Btn_Label
+  m_Name: Btn_Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -249,6 +249,7 @@ GameObject:
   - component: {fileID: 1622250326429707511}
   - component: {fileID: 8493129014754539663}
   - component: {fileID: 2967770865546845990}
+  - component: {fileID: 5724355889607938940}
   m_Layer: 5
   m_Name: TXT_Label
   m_TagString: Untagged
@@ -375,3 +376,17 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5724355889607938940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7468982299320394815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d69a5ac690326b64dab1afffc8b39ce3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_localisationKey: 
+  m_fallbackText: 

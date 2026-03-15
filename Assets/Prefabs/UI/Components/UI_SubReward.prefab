@@ -223,7 +223,7 @@ GameObject:
   - component: {fileID: 5705125105768446571}
   - component: {fileID: 386283238941582783}
   m_Layer: 5
-  m_Name: View_SubReward
+  m_Name: UI_SubReward
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

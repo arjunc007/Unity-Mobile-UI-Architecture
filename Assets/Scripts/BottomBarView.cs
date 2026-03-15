@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class BottomBarView: MonoBehaviour
 {
-    //Debug fields to show/hide the bottom bar using DOTween
     [SerializeField]
     private bool showBar = true;
     private bool showingBar = true;
