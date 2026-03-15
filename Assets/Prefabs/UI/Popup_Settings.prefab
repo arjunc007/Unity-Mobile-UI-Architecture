@@ -817,7 +817,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7750207013978360134, guid: 4fe017d5f77ea6343bccae15406845f4, type: 3}
       propertyPath: m_fontSize
-      value: 60.75
+      value: 76.85
       objectReference: {fileID: 0}
     - target: {fileID: 8391094753354132020, guid: 4fe017d5f77ea6343bccae15406845f4, type: 3}
       propertyPath: m_Name
