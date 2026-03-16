@@ -5,8 +5,7 @@ using UnityEngine;
 
 public class BottomBarView: MonoBehaviour
 {
-    [SerializeField]
-    private bool showBar = true;
+    //Debug animation
     private bool showingBar = true;
 
     public event Action<string> ContentActivated;
@@ -23,17 +22,14 @@ public class BottomBarView: MonoBehaviour
     private Coroutine m_animationCoroutine;
     private float m_hiddenPosY;
 
-    private void Update()
+    public void ToggleBottomBar()
     {
-        if(showBar != showingBar)
-        {
-            if(showBar)
-                ShowBar();
-            else
-                HideBar();
+        showingBar = !showingBar;
 
-            showingBar = showBar;
-        }
+        if (showingBar)
+            ShowBar();
+        else
+            HideBar();
     }
 
     private void Awake()
